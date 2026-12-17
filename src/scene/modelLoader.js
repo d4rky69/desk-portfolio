@@ -47,7 +47,7 @@ export function tryLoadOptionalModels(namedGroups, onModelLoaded) {
             const center = scaledBox.getCenter(new THREE.Vector3());
             model.position.x -= center.x;
             model.position.z -= center.z;
-            model.position.y -= scaledBox.min.y;
+            model.position.y -= scaledBox.min.y - 0.005;
 
             model.traverse((c) => {
               if (c.isMesh) {
@@ -62,6 +62,7 @@ export function tryLoadOptionalModels(namedGroups, onModelLoaded) {
             targetGroup.add(model);
             targetGroup.userData.loadedModel = model;
             targetGroup.userData.baseScale = scale;
+            targetGroup.userData.baseModelY = model.position.y;
 
             // Play embedded idle animation if the GLB includes one
             if (gltf.animations && gltf.animations.length > 0) {

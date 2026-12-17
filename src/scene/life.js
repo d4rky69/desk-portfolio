@@ -210,13 +210,14 @@ export function createLifeController({
 
       if (loadedCat) {
         const bs = cat.userData.baseScale || 1;
+        const baseY = cat.userData.baseModelY ?? 0;
         loadedCat.scale.set(
           bs * (1 + breath * 0.025 + st * 0.12),
           bs * (1 + breath * 0.035 + st * 0.16),
           bs * (1 + breath * 0.02 - st * 0.06),
         );
         loadedCat.rotation.x = -catState.headLift * 0.12;
-        loadedCat.position.y = Math.max(0, st * 0.06);
+        loadedCat.position.y = baseY + Math.max(0, st * 0.06);
       } else {
         if (catBody) {
           catBody.scale.set(
