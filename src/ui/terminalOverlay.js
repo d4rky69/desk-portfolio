@@ -171,10 +171,11 @@ export function createTerminalOverlay({ monitor, camera, reducedMotion, onExit }
       }
 
       case 'open': {
-        const entry = LINK_BY_SLUG[arg];
+        const resolvedSlug = arg === 'portfolio' ? 'projects' : arg;
+        const entry = LINK_BY_SLUG[resolvedSlug];
         if (!entry) {
           appendLine(
-            `open: unknown target "${arg || ''}". try: ${DESK_LINKS.map((l) => l.slug).join(', ')}`,
+            `open: unknown target "${arg || ''}". try: ${DESK_LINKS.map((l) => l.slug).join(', ')}, portfolio`,
             'term-err',
           );
           break;
