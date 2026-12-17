@@ -39,9 +39,9 @@ function makeHiResTexture(canvas, maxAnisotropy = 16) {
 // =========================================================================
 export const BLOG_POSTS = [
   {
-    title: 'Flagship 3D Interactive Portfolio',
-    date: 'JS · 3D',
-    url: 'https://github.com/d4rky69/portfolio',
+    title: 'Main Portfolio (portfolio.theshreyas.cv)',
+    date: 'Live',
+    url: 'https://portfolio.theshreyas.cv',
   },
   {
     title: '3SVK National Research Series S3',

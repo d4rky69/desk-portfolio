@@ -20,8 +20,8 @@ export const DESK_LINKS = [
     slug: 'projects',
     name: 'Projects',
     hoverLabel: 'projects ->',
-    description: 'Interactive 3D portfolio, Python tools, and research software on GitHub.',
-    url: 'https://github.com/d4rky69?tab=repositories',
+    description: 'Full interactive portfolio & projects showcase at portfolio.theshreyas.cv.',
+    url: 'https://portfolio.theshreyas.cv',
   },
   {
     id: 'notebook',
@@ -53,7 +53,7 @@ export const DESK_LINKS = [
     name: 'Resume',
     hoverLabel: 'resume ->',
     description: 'Experience, projects, skills, and education.',
-    url: 'https://theshreyas.cv',
+    url: 'https://portfolio.theshreyas.cv',
   },
 ];
 
