@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Interactive 3D cozy desk portfolio."
+    />
+    <title>SHREYAS | theshreyas.cv</title>
+  </head>
+  <body>
+    <!-- Tiny ASCII Preloader on first load -->
+    <div id="ascii-loader" class="ascii-loader" role="status" aria-live="polite">
+      <span id="ascii-loader-text">booting desk [#####.....] 50%</span>
+    </div>
+
+    <canvas id="scene" aria-label="Interactive 3D desk scene"></canvas>
+
+    <!-- Faint floating ASCII stars & dust -->
+    <div id="ascii-stars" class="ascii-stars" aria-hidden="true"></div>
+
+    <!-- Shimmering ASCII title & domain subtitle -->
+    <header id="ascii-header" class="ascii-header">
+      <pre id="ascii-title" class="ascii-title" aria-label="SHREYAS"></pre>
+      <p id="ascii-domain" class="ascii-domain">(theshreyas.cv)</p>
+    </header>
+
+    <!-- Top-left Back button (visible in FOCUS & SCREEN states) -->
+    <button
+      id="back-btn"
+      type="button"
+      class="back-btn is-hidden"
+      aria-label="Return to desk overview"
+    >
+      &lt;- back <span class="key-hint">[esc]</span>
+    </button>
+
+    <!-- Compact FOCUS Hint Pill (replaces large card so 3D object canvas content is the star) -->
+    <aside
+      id="focus-card"
+      class="focus-pill is-hidden"
+      aria-live="polite"
+      aria-label="Focused object controls"
+    >
+      <span id="focus-title" class="focus-pill-title"></span>
+      <span id="focus-sub" class="focus-pill-sub"></span>
+      <button id="focus-action-extra" type="button" class="focus-btn is-hidden">
+        flip frame -&gt;
+      </button>
+      <a
+        id="focus-open"
+        class="focus-btn focus-btn-primary"
+        href="#"
+        target="_blank"
+        rel="noopener"
+      >
+        open -&gt;
+      </a>
+      <button id="focus-back" type="button" class="focus-btn">
+        &lt;- back
+      </button>
+    </aside>
+
+    <!-- SCREEN State: Real Interactive Terminal Overlay projected onto the 3D monitor -->
+    <section
+      id="terminal-overlay"
+      class="terminal-overlay is-hidden"
+      data-theme="cyan"
+      aria-label="Interactive portfolio terminal"
+    >
+      <div class="term-bar">
+        <span class="term-bar-title">shreyas@theshreyas.cv:~/desk</span>
+        <span class="term-bar-hint">type "help" · tab to complete · esc to exit</span>
+      </div>
+      <div id="term-output" class="term-output" role="log" aria-live="polite"></div>
+      <form id="term-form" class="term-form" autocomplete="off">
+        <label id="term-prompt" for="term-input" class="term-prompt">~/desk $</label>
+        <input
+          id="term-input"
+          class="term-input"
+          type="text"
+          spellcheck="false"
+          autocomplete="off"
+          aria-label="Terminal command input"
+        />
+      </form>
+    </section>
+
+    <!-- Floating hover / keyboard-focus label next to 3D object -->
+    <div id="hover-label" class="hover-label is-hidden" aria-hidden="true"></div>
+    <div id="kbd-focus-ring" class="kbd-focus-ring is-hidden" aria-hidden="true"></div>
+
+    <!-- Subtle hint line that fades after first interaction -->
+    <p id="hint-line" class="hint-line">click the monitor</p>
+
+    <!-- Visually tucked, keyboard-focusable plain HTML link list (accessibility & no-WebGL fallback) -->
+    <nav id="a11y-links" class="a11y-links" aria-label="Portfolio links">
+      <ul id="a11y-links-list"></ul>
+    </nav>
+
+    <!-- Glowing edge-look indicator while in SEATED POV -->
+    <div id="edge-hotspot" class="edge-hotspot is-hidden" aria-hidden="true"></div>
+
+    <!-- Bottom-left local clock, sound toggle, sit/stand button, and status toast -->
+    <div class="hud-bottom-left">
+      <span id="clock-label" class="hud-pill">21:00 · night</span>
+      <button
+        id="sound-toggle"
+        type="button"
+        class="hud-pill hud-btn"
+        aria-pressed="false"
+      >
+        sound: off
+      </button>
+      <button id="seat-toggle" type="button" class="hud-pill hud-btn">
+        sit down
+      </button>
+      <button id="lite-toggle" type="button" class="hud-pill hud-btn" aria-pressed="false">
+        lite: off
+      </button>
+      <span id="status-toast" class="status-toast is-hidden" aria-live="polite"></span>
+    </div>
+
+    <!-- Bottom-right footer -->
+    <footer class="hud-footer">
+      <button id="privacy-btn" type="button" class="footer-link">privacy</button>
+      <span class="footer-sep">/</span>
+      <span id="footer-copy">© 2026 Shreyas Sahoo</span>
+    </footer>
+
+    <!-- Minimal Privacy Modal (zero cookies, zero analytics, zero external requests) -->
+    <dialog id="privacy-dialog" class="privacy-dialog" aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading" class="privacy-heading">Privacy</h2>
+      <p class="privacy-body">
+        No cookies, no analytics, no third-party fonts, and no external network
+        requests. Your clock, audio toggle, and scene interactions stay entirely
+        local to your browser.
+      </p>
+      <button id="privacy-close" type="button" class="focus-btn">close [esc]</button>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
