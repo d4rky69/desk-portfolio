@@ -176,6 +176,25 @@ export function createDeskAudio() {
     osc.stop(now + 0.32);
   }
 
+  function playCatPurr() {
+    if (!enabled || !ctx || !masterGain) return;
+    const now = ctx.currentTime;
+    // Soft chirpy meow + warm purr rumble
+    const osc = ctx.createOscillator();
+    const env = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(520, now);
+    osc.frequency.exponentialRampToValueAtTime(760, now + 0.09);
+    osc.frequency.exponentialRampToValueAtTime(440, now + 0.24);
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.linearRampToValueAtTime(0.06, now + 0.04);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+    osc.connect(env);
+    env.connect(masterGain);
+    osc.start(now);
+    osc.stop(now + 0.28);
+  }
+
   return {
     toggle() {
       if (enabled) stop();
@@ -188,6 +207,7 @@ export function createDeskAudio() {
     },
     playKeyClick,
     playChairCreak,
+    playCatPurr,
     isEnabled: () => enabled,
   };
 }

@@ -203,29 +203,42 @@ export function createLifeController({
     }
 
     if (!reducedMotion) {
-      // Cat slow breathing + stretch + head lift
+      // Cat slow breathing + stretch + head lift (works for both GLB model & placeholder!)
       const breath = Math.sin(elapsed * 1.55);
       const st = catState.stretch;
-      if (catBody) {
-        catBody.scale.set(
-          1.25 + breath * 0.03 + st * 0.28,
-          0.62 + breath * 0.045 + st * 0.14,
-          0.98 + breath * 0.025 - st * 0.08,
-        );
-      }
-      if (catHead) {
-        catHead.position.y = 0.22 + breath * 0.012 + catState.headLift * 0.09 + st * 0.05;
-        catHead.rotation.x = -catState.headLift * 0.25;
-      }
+      const loadedCat = cat.userData?.loadedModel;
 
-      // Occasional tail twitch
-      if (catTail) {
-        const cycle = elapsed % 6.5;
-        const twitch =
-          cycle > 5.4 && cycle < 6.0
-            ? Math.sin((cycle - 5.4) * Math.PI * 5.0) * 0.16
-            : 0;
-        catTail.rotation.z = 0.8 + twitch + st * 0.25;
+      if (loadedCat) {
+        const bs = cat.userData.baseScale || 1;
+        loadedCat.scale.set(
+          bs * (1 + breath * 0.025 + st * 0.12),
+          bs * (1 + breath * 0.035 + st * 0.16),
+          bs * (1 + breath * 0.02 - st * 0.06),
+        );
+        loadedCat.rotation.x = -catState.headLift * 0.12;
+        loadedCat.position.y = Math.max(0, st * 0.06);
+      } else {
+        if (catBody) {
+          catBody.scale.set(
+            1.25 + breath * 0.03 + st * 0.28,
+            0.62 + breath * 0.045 + st * 0.14,
+            0.98 + breath * 0.025 - st * 0.08,
+          );
+        }
+        if (catHead) {
+          catHead.position.y = 0.22 + breath * 0.012 + catState.headLift * 0.09 + st * 0.05;
+          catHead.rotation.x = -catState.headLift * 0.25;
+        }
+
+        // Occasional tail twitch
+        if (catTail) {
+          const cycle = elapsed % 6.5;
+          const twitch =
+            cycle > 5.4 && cycle < 6.0
+              ? Math.sin((cycle - 5.4) * Math.PI * 5.0) * 0.16
+              : 0;
+          catTail.rotation.z = 0.8 + twitch + st * 0.25;
+        }
       }
 
       // Subtle warm analog lamp flicker scaled by on/off factor

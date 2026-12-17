@@ -248,7 +248,7 @@ applyRealismPass(deskGroup, roomAndDesk, maxAniso);
 const clutter = buildRealismClutter(scene, monitor);
 
 // Part 6: Auto-load optional CC0 .glb models from /public/models/ if present
-tryLoadOptionalModels({ chair, cat, plant, mug, lamp });
+const modelController = tryLoadOptionalModels({ chair, cat, plant, mug, lamp });
 
 // Stage 2 & Part 4: Post-processing composer (Bloom, DOF, Chromatic Aberration, Vignette, Grain)
 const {
@@ -930,6 +930,7 @@ canvas.addEventListener('click', (e) => {
       }
       case 'cat':
         life.triggerCatStretch(clock.elapsedTime);
+        deskAudio.playCatPurr();
         showToast('cat: purrr... z z z');
         break;
       case 'mug':
@@ -1099,6 +1100,7 @@ function animate() {
 
   environment.update(elapsed, dt);
   life.update(elapsed, dt);
+  modelController.update(dt);
   clutter.update(elapsed, reducedMotion);
   asciiAccents.update(elapsed);
 
